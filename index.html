@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Arena - Transforme o ENEM em uma Arena de Desafios</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login/Register Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-card">
+                <img src="/images/image.png" alt="Brain Arena Knight" class="login-mascot">
+                <h1 class="login-title">Brain Arena</h1>
+                <p class="login-subtitle">Entre na arena e domine o ENEM!</p>
+                
+                <div id="loginForm" class="auth-form">
+                    <input type="email" id="loginEmail" placeholder="Email" class="input-field" required>
+                    <input type="password" id="loginPassword" placeholder="Senha" class="input-field" required>
+                    <button onclick="handleLogin()" class="auth-button">Entrar</button>
+                    <p class="auth-switch">Não tem conta? <span onclick="showRegister()">Cadastre-se</span></p>
+                </div>
+
+                <div id="registerForm" class="auth-form" style="display: none;">
+                    <input type="text" id="registerName" placeholder="Nome" class="input-field" required>
+                    <input type="email" id="registerEmail" placeholder="Email" class="input-field" required>
+                    <input type="password" id="registerPassword" placeholder="Senha (mínimo 6 caracteres)" class="input-field" required>
+                    <button onclick="handleRegister()" class="auth-button">Cadastrar</button>
+                    <p class="auth-switch">Já tem conta? <span onclick="showLogin()">Entrar</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page">
+        <div class="hero-section">
+            <div class="stars"></div>
+            <div class="hero-content">
+                <img src="/images/image.png" alt="Brain Arena Knight" class="mascot-hero">
+                <h1 class="title-hero">Brain Arena</h1>
+                <p class="subtitle-hero">Transforme o estudo para o ENEM em uma arena de desafios.</p>
+                <button class="cta-button" onclick="showDiagnostico()">Começar Agora</button>
+                
+                <div class="feature-cards">
+                    <div class="feature-card">
+                        <div class="feature-icon">⚔️</div>
+                        <h3>Jogar</h3>
+                        <p>Desafie-se em duelos de conhecimento</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3>Aprender</h3>
+                        <p>Questões comentadas do ENEM</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🏆</div>
+                        <h3>Evoluir</h3>
+                        <p>Sistema de XP e ranking</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diagnóstico Inicial -->
+    <div id="diagnosticoPage" class="page">
+        <div class="container">
+            <h2>Diagnóstico Inicial</h2>
+            <p class="diagnostic-subtitle">Vamos identificar seus pontos fortes e fracos!</p>
+            <div class="diagnostic-card">
+                <p>Faremos um mini-teste de 10 questões para personalizar sua experiência.</p>
+                <button class="cta-button" onclick="startDiagnostic()">Iniciar Diagnóstico</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardPage" class="page">
+        <nav class="top-nav">
+            <div class="nav-left">
+                <img src="/images/image.png" alt="Knight" class="nav-logo">
+                <h2>Brain Arena</h2>
+            </div>
+            <div class="nav-right">
+                <!-- Added lives display -->
+                <div class="lives-counter">
+                    ❤️ <span id="livesCount">5</span> vidas
+                </div>
+                <div class="streak-counter">
+                    🔥 <span id="streakCount">0</span> dias
+                </div>
+                <div class="xp-display">
+                    ⭐ <span id="xpCount">0</span> XP
+                </div>
+                <!-- Added upgrade button -->
+                <button class="premium-button" onclick="showPayment()">⚡ Premium</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="user-card">
+                <div class="user-avatar">🛡️</div>
+                <div class="user-info">
+                    <h3 id="userName">Guerreiro do ENEM</h3>
+                    <div class="level-badge">Nível <span id="userLevel">1</span></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                </div>
+                <!-- Added logout button -->
+                <button class="logout-button" onclick="handleLogout()">Sair</button>
+            </div>
+
+            <div class="daily-mission-card">
+                <h3>🎯 Missões Diárias</h3>
+                <div class="mission" id="mission1">
+                    <span>Responder 15 questões hoje</span>
+                    <span class="mission-progress">0/15</span>
+                </div>
+                <div class="mission" id="mission2">
+                    <span>Acertar 5 seguidas</span>
+                    <span class="mission-progress">0/5</span>
+                </div>
+                <div class="mission" id="mission3">
+                    <span>Manter o streak</span>
+                    <span class="mission-progress">✓</span>
+                </div>
+            </div>
+
+            <h2 class="section-title">Escolha sua Arena</h2>
+            <div class="arena-grid">
+                <div class="arena-card" onclick="selectArena('linguagens')">
+                    <div class="arena-icon">📖</div>
+                    <h3>Linguagens</h3>
+                    <p>Português, Literatura, Inglês</p>
+                    <!-- Shows module progress -->
+                    <div class="module-info">
+                        <span id="linguagensProgress">0/50</span> questões
+                    </div>
+                </div>
+
+                <div class="arena-card" onclick="selectArena('humanas')">
+                    <div class="arena-icon">🌍</div>
+                    <h3>Ciências Humanas</h3>
+                    <p>História, Geografia, Filosofia</p>
+                    <div class="module-info">
+                        <span id="humanasProgress">0/50</span> questões
+                    </div>
+                </div>
+
+                <div class="arena-card" onclick="selectArena('natureza')">
+                    <div class="arena-icon">🔬</div>
+                    <h3>Ciências da Natureza</h3>
+                    <p>Física, Química, Biologia</p>
+                    <div class="module-info">
+                        <span id="naturezaProgress">0/50</span> questões
+                    </div>
+                </div>
+
+                <div class="arena-card" onclick="selectArena('matematica')">
+                    <div class="arena-icon">➗</div>
+                    <h3>Matemática</h3>
+                    <p>Álgebra, Geometria, Estatística</p>
+                    <div class="module-info">
+                        <span id="matematicaProgress">0/50</span> questões
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <button class="action-button" onclick="showRanking()">
+                    🏆 Ranking
+                </button>
+                <button class="action-button" onclick="selectArena('simulado')">
+                    📝 Simulado Completo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Arena de Questões -->
+    <div id="arenaPage" class="page">
+        <div class="arena-header">
+            <button class="back-button" onclick="backToDashboard()">← Voltar</button>
+            <div class="arena-info">
+                <h3 id="arenaTitle">Arena</h3>
+                <div class="timer">⏱️ <span id="timer">00:00</span></div>
+            </div>
+            <div class="question-counter">
+                <span id="currentQuestion">1</span>/<span id="totalQuestions">10</span>
+            </div>
+        </div>
+
+        <div class="question-container">
+            <div class="question-card">
+                <div class="question-number">Questão <span id="questionNum">1</span></div>
+                <p class="question-text" id="questionText"></p>
+                
+                <div class="options-container" id="optionsContainer"></div>
+
+                <button class="submit-button" id="submitButton" onclick="checkAnswer()">Confirmar Resposta</button>
+            </div>
+
+            <div class="feedback-modal" id="feedbackModal">
+                <div class="feedback-content">
+                    <div class="feedback-icon" id="feedbackIcon"></div>
+                    <h3 id="feedbackTitle"></h3>
+                    <p id="feedbackText"></p>
+                    <div class="xp-gain" id="xpGain"></div>
+                    <button class="next-button" onclick="nextQuestion()">Próxima Questão</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ranking -->
+    <div id="rankingPage" class="page">
+        <div class="container">
+            <button class="back-button" onclick="backToDashboard()">← Voltar</button>
+            <h2>🏆 Ranking Semanal</h2>
+            
+            <div class="ranking-podium">
+                <div class="podium-place second">
+                    <div class="podium-medal">🥈</div>
+                    <div class="podium-avatar">🛡️</div>
+                    <div class="podium-name">Maria S.</div>
+                    <div class="podium-xp">8.450 XP</div>
+                </div>
+                <div class="podium-place first">
+                    <div class="podium-medal">🥇</div>
+                    <div class="podium-avatar">👑</div>
+                    <div class="podium-name">João P.</div>
+                    <div class="podium-xp">12.890 XP</div>
+                </div>
+                <div class="podium-place third">
+                    <div class="podium-medal">🥉</div>
+                    <div class="podium-avatar">⚔️</div>
+                    <div class="podium-name">Ana L.</div>
+                    <div class="podium-xp">7.230 XP</div>
+                </div>
+            </div>
+
+            <div class="ranking-list">
+                <div class="ranking-item">
+                    <span class="rank-position">4</span>
+                    <span class="rank-avatar">🛡️</span>
+                    <span class="rank-name">Pedro M.</span>
+                    <span class="rank-xp">6.890 XP</span>
+                </div>
+                <div class="ranking-item">
+                    <span class="rank-position">5</span>
+                    <span class="rank-avatar">⚔️</span>
+                    <span class="rank-name">Juliana R.</span>
+                    <span class="rank-xp">6.450 XP</span>
+                </div>
+                <div class="ranking-item your-position">
+                    <span class="rank-position">6</span>
+                    <span class="rank-avatar">🛡️</span>
+                    <span class="rank-name">Você</span>
+                    <span class="rank-xp"><span id="rankingXP">0</span> XP</span>
+                </div>
+                <div class="ranking-item">
+                    <span class="rank-position">7</span>
+                    <span class="rank-avatar">🗡️</span>
+                    <span class="rank-name">Carlos S.</span>
+                    <span class="rank-xp">5.120 XP</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content payment-content">
+            <span class="close-modal" onclick="closePayment()">&times;</span>
+            <img src="/images/image.png" alt="Premium" class="payment-mascot">
+            <h2>Brain Arena Premium</h2>
+            <p class="payment-subtitle">Desbloqueia vidas ilimitadas e conteúdo exclusivo!</p>
+            
+            <div class="premium-features">
+                <div class="premium-feature">✅ Vidas Ilimitadas</div>
+                <div class="premium-feature">✅ Todas as questões desbloqueadas</div>
+                <div class="premium-feature">✅ Simulados completos</div>
+                <div class="premium-feature">✅ Estatísticas avançadas</div>
+                <div class="premium-feature">✅ Sem anúncios</div>
+            </div>
+
+            <div class="price-tag">R$ 49,90/mês</div>
+
+            <div class="pix-section">
+                <h3>Pague via PIX</h3>
+                <div class="pix-key">
+                    <span id="pixKey">44252079802</span>
+                    <button onclick="copyPixKey()" class="copy-button">Copiar</button>
+                </div>
+                <p class="pix-instruction">Após o pagamento, envie o comprovante para nosso suporte</p>
+            </div>
+
+            <button class="premium-button-large" onclick="confirmPayment()">Já realizei o pagamento</button>
+        </div>
+    </div>
+
+    <!-- No Lives Modal -->
+    <div id="noLivesModal" class="modal">
+        <div class="modal-content no-lives-content">
+            <div class="no-lives-icon">💔</div>
+            <h2>Suas vidas acabaram!</h2>
+            <p>Você precisa de vidas para continuar jogando.</p>
+            
+            <div class="lives-options">
+                <div class="lives-option">
+                    <h3>Esperar</h3>
+                    <p>Recupere 1 vida em <span id="lifeTimer">30:00</span></p>
+                </div>
+                <div class="lives-option premium-option">
+                    <h3>Upgrade Premium</h3>
+                    <p>Vidas ilimitadas</p>
+                    <button class="premium-button-large" onclick="showPayment()">⚡ Fazer Upgrade</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
